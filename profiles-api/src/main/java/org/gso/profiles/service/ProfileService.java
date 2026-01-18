@@ -39,4 +39,19 @@ public class ProfileService {
         return profileRepository.findByMail(mail, pageable);
     }
 
+    public ProfileModel findByMail(String mail) {
+        return profileRepository.findByMail(mail);
+    }
+
+    public ProfileModel save(ProfileModel profile) {
+        return profileRepository.save(profile);
+    }
+
+    public void delete(String id){
+        profileRepository.deleteById(id);
+    }
+
+    public Page<ProfileModel> findAll(Pageable pageable){
+        return profileRepository.findAll(pageable);
+    }
 }

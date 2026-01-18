@@ -1,2 +1,15 @@
-server:
-  port: 9090
+spring:
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/one-citations-profile
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8080/realms/one-citations
+
+springdoc:
+  swagger-ui:
+    oauth:
+      client-id: swagger
+      use-pkce-with-authorization-code-grant: true
